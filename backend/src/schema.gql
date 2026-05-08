@@ -1,0 +1,92 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Chat {
+  documents: [Document!]
+  id: ID!
+  title: String!
+  user: User!
+  userId: Float!
+}
+
+input CreateChatInput {
+  title: String!
+}
+
+type CreateChatResponse {
+  id: ID!
+  title: String!
+  userId: Float!
+}
+
+input CreateDocumentInput {
+  content: String!
+  userId: Float!
+}
+
+type CreateDocumentResponse {
+  content: String!
+  id: ID!
+  userId: Float!
+}
+
+input CreateUserInput {
+  email: String!
+  password: String!
+  username: String!
+}
+
+type Document {
+  chat: Chat
+  content: String!
+  id: ID!
+  userId: Float!
+}
+
+type Mutation {
+  createChat(data: CreateChatInput!): CreateChatResponse!
+  createDocument(data: CreateDocumentInput!): CreateDocumentResponse!
+  createUser(input: CreateUserInput!): User!
+  deleteDocument(id: Int!): Boolean!
+  signin(data: SigninInput!): SigninResponse!
+  signup(data: SignupInput!): SignupResponse!
+}
+
+type Query {
+  allChats(userId: Int!): [Chat!]!
+  allUsers: [User!]!
+  document(id: Int!): Document
+  documents: [Document!]!
+  userByEmail(email: String!): User
+  userById(id: Float!): User
+  userDocuments(userId: Int!): [Document!]!
+  users: [User!]!
+}
+
+input SigninInput {
+  email: String!
+  password: String!
+}
+
+type SigninResponse {
+  token: String!
+  username: String!
+}
+
+input SignupInput {
+  email: String!
+  password: String!
+  username: String!
+}
+
+type SignupResponse {
+  message: String!
+}
+
+type User {
+  chats: [Chat!]!
+  email: String!
+  id: Int!
+  username: String!
+}
